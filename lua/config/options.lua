@@ -8,6 +8,12 @@ vim.opt.timeoutlen = 200
 -- Anführungszeichen, Semikolons), die Schulprojekte (Vite) verwenden ' ohne ;.
 vim.g.lazyvim_prettier_needs_config = true
 
+-- Projektwurzel für Explorer und Suche (Leertaste e, Leertaste Leertaste,
+-- Leertaste /): zuerst package.json / mvnw, erst dann .git. Sonst nahm LazyVim
+-- in einem Repo mit mehreren Projekten (web-companies-exercise mit client und
+-- server) den Repo-Ordner, und Explorer und Suche zeigten beide Projekte.
+vim.g.root_spec = { "lsp", { "package.json", "mvnw" }, { ".git", "lua" }, "cwd" }
+
 -- nvim mit einem Ordner geöffnet (nvim swe2_problems-to-fix, oder Enter auf
 -- einem Ordner in yazi): in diesen Ordner wechseln. Sonst blieb das
 -- Arbeitsverzeichnis der Ordner darüber (SOE-2), und ein jdtls ohne gefundenes
