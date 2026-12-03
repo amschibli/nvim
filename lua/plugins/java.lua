@@ -128,6 +128,13 @@ return {
             java = { format = { settings = { url = formatter.pfad } } },
           })
         end
+        -- Einstellungen (u. a. favoriteStaticMembers) auch beim Start mitgeben:
+        -- LazyVim schickt sie nur per didChangeConfiguration, und das wirkt bei
+        -- jdtls nicht zuverlässig (Leertaste c a bot dann bei never()/any() kein
+        -- "Add static import" an, getestet 03.12.2026).
+        config.init_options = vim.tbl_deep_extend("force", config.init_options or {}, {
+          settings = config.settings,
+        })
         return config
       end,
       settings = {
