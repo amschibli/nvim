@@ -40,8 +40,10 @@ return {
         },
         {
           elements = {
-            { id = "repl", size = 0.5 },
-            { id = "console", size = 0.5 },
+            -- REPL nur schmal: trägt vor allem die Steuerknöpfe, die
+            -- Programmausgabe in der Konsole braucht den Platz.
+            { id = "repl", size = 0.25 },
+            { id = "console", size = 0.75 },
           },
           size = 10,
           position = "bottom",
