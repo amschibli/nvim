@@ -28,6 +28,16 @@ return {
         handlers = { ["textDocument/inlayHint"] = function() end },
       },
     },
+    -- workspace/executeClientCommand: Die Fassung von nvim-jdtls gibt bei
+    -- Befehlen ohne Rückgabewert nil zurück, Neovim 0.13 verlangt aber eine
+    -- Antwort ("either a result or an error must be sent", beim Öffnen von
+    -- Spring-Projekten). spring-boot.nvim macht daraus vim.NIL, lässt aber
+    -- nvim-jdtls den Vortritt. Darum hier ausdrücklich dessen Fassung setzen.
+    config = function(_, opts)
+      local spring_boot = require("spring_boot")
+      spring_boot.setup(opts)
+      vim.lsp.handlers["workspace/executeClientCommand"] = spring_boot.execute_client_command
+    end,
   },
   -- Die Java-Seite läuft als Erweiterung in jdtls: dessen Jars kommen zu den
   -- Bundles (Debugger, Tests) dazu, die LazyVim schon übergibt. jdtls nimmt
