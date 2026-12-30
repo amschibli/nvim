@@ -142,3 +142,11 @@ if _G.Snacks then
 else
   vim.api.nvim_create_autocmd("User", { pattern = "VeryLazy", once = true, callback = snacks_rename_speichern })
 end
+
+-- No lint messages in the scratchpad
+vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
+  pattern = "Scratchpad.md",
+  callback = function(args)
+    vim.diagnostic.enable(false, { bufnr = args.buf })
+  end,
+})
